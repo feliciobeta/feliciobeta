@@ -1,7 +1,7 @@
 -- ROB AVALON ULTRA V13 FIXED
 -- Fluxo:
 -- 1) Candle toca linha M15 -> pinta candle + bolinha
--- 2) Na vela seguinte -> seta de entrada
+-- 2) Na vela seguinte -> seta de entrada + cor de entrada
 
 instrument {
     name = "Robo Avalon Ultra V13 Fixed",
@@ -12,6 +12,8 @@ input_group { "Visual",
     cor_res = input { default = "#FF0000", type = input.color },
     cor_sup = input { default = "#00FF00", type = input.color },
     cor_alerta = input { default = "#FFCC00", type = input.color },
+    cor_entrada_venda = input { default = "#8B0000", type = input.color },
+    cor_entrada_compra = input { default = "#006400", type = input.color },
     largura_linha = input(2, "Grossura da Linha")
 }
 
@@ -87,12 +89,14 @@ if m1 and m15 then
     local confirma_venda = toque_res_1 and (pavio_sup >= pavio_minimo or engolfo_baixa or rejeicao_venda)
     local confirma_compra = toque_sup_1 and (pavio_inf >= pavio_minimo or engolfo_alta or rejeicao_compra)
 
-    -- SETA na vela seguinte
+    -- SETA na vela seguinte + COR DO CANDLE DE ENTRADA
     if confirma_venda then
-        plot_shape(1, "ENTRADA PUT", shape_style.arrowdown, shape_size.huge, cor_res, shape_location.abovebar, 0, "VENDA", "#FFFFFF")
+        paint_candle(cor_entrada_venda)
+        plot_shape(1, "ENTRADA PUT", shape_style.arrowdown, shape_size.huge, cor_entrada_venda, shape_location.abovebar, 0, "VENDA", "#FFFFFF")
     end
 
     if confirma_compra then
-        plot_shape(1, "ENTRADA CALL", shape_style.arrowup, shape_size.huge, cor_sup, shape_location.belowbar, 0, "COMPRA", "#FFFFFF")
+        paint_candle(cor_entrada_compra)
+        plot_shape(1, "ENTRADA CALL", shape_style.arrowup, shape_size.huge, cor_entrada_compra, shape_location.belowbar, 0, "COMPRA", "#FFFFFF")
     end
 end
